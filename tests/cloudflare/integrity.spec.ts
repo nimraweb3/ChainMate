@@ -1,5 +1,5 @@
 import { test, expect, type BrowserContext, type Page } from '@playwright/test';
-const origin = 'http://127.0.0.1:8787';
+const origin = process.env.CHAINMATE_TEST_URL || 'http://127.0.0.1:8787';
 async function register(context: BrowserContext, name: string) {
   const id = Date.now() + Math.random().toString(36).slice(2, 6);
   const r = await context.request.post(origin + '/api/auth/register', {

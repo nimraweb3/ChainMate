@@ -19,7 +19,8 @@ export default function Play() {
     [error, setError] = useState(''),
     [busy, setBusy] = useState(false),
     [code, setCode] = useState(params.get('invite') || ''),
-    [socket, setSocket] = useState<Realtime>();
+    [socket, setSocket] = useState<Realtime>(),
+    [connected, setConnected] = useState(false);
   const [custom, setCustom] = useState(false),
     [minutes, setMinutes] = useState(10),
     [increment, setIncrement] = useState(0);
@@ -27,6 +28,9 @@ export default function Play() {
     if (mode !== 'online' || !user) return;
     const s = realtime('queue');
     setSocket(s);
+    setConnected(false);
+    s.on('connect', () => setConnected(true));
+    s.on('disconnect', () => setConnected(false));
     s.on('match:found', (g) => navigate('/game/' + g.id));
     s.on('queue:expired', () => {
       setBusy(false);
@@ -249,7 +253,11 @@ export default function Play() {
             />
           </label>
         )}
-        <button className="button" disabled={busy || (mode !== 'bot' && !user)} onClick={start}>
+        <button
+          className="button"
+          disabled={busy || (mode !== 'bot' && !user) || (mode === 'online' && !connected)}
+          onClick={start}
+        >
           {busy
             ? 'Waiting for a real opponent…'
             : mode === 'bot'
@@ -260,6 +268,9 @@ export default function Play() {
                   : 'Create private challenge'
                 : 'Find a match'}
         </button>
+        {mode === 'online' && user && !connected && (
+          <p role="status">Connecting to the game server…</p>
+        )}
         {busy && mode === 'online' && (
           <button
             className="text-link"

@@ -39,7 +39,7 @@ test('tap, drag, promotion, castling, en passant and flip preserve legal positio
   await square('e2').click();
   await square('e4').click();
   await expect(square('e4').locator('[data-piece="wP"]')).toHaveCount(1);
-  await square('e7').scrollIntoViewIfNeeded();
+  await square('e7').evaluate((el) => el.scrollIntoView({ block: 'center' }));
   const from = await square('e7').boundingBox(),
     to = await square('e5').boundingBox();
   await page.mouse.move(from!.x + from!.width / 2, from!.y + from!.height / 2);
