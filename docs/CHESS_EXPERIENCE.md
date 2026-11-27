@@ -32,4 +32,6 @@ Reports persist in the indexed `chat_reports` queue and create an audit record. 
 
 Migration `0002_experience.sql` adds only D1 tables/indexes; it does not replace existing records. Apply locally and remotely before publishing the new Worker. These services target the Cloudflare runtime at port 8787. The legacy Node runtime retains its existing features but does not implement the new D1 chat/experience APIs.
 
+The migration and experience update were deployed to [staging](https://chainmate-staging.chainmate.workers.dev) on 27 November 2026. Open [Board Studio](https://chainmate-staging.chainmate.workers.dev/settings/board) to customize the board or [Learn pieces](https://chainmate-staging.chainmate.workers.dev/learn/pieces) for the interactive lessons. See VERIFICATION.md for executed checks and the deployed version.
+
 The existing limitations still apply: public-testnet escrow and production email require configuration, Mainnet financial mode stays disabled, and the pre-existing WalletConnect dependency advisory remains tracked in VERIFICATION.md. The new chat features are not a substitute for anti-cheat review or independent security assessment.

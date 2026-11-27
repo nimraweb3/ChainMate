@@ -1,3 +1,14 @@
+# Chess experience verification — 27 November 2026
+
+- Production frontend build, application and Worker TypeScript checks, ESLint, and all 18 Vitest tests pass.
+- The six new Chromium scenarios pass: guest/account palette merge, account learning progress, tap/drag and special moves, all 16 boards and eight piece collections, custom colors and responsive widths from 320 to 1920, six legal lessons, and real two-player chat with reconnect, idempotency, privacy, reporting, spoofing rejection and flood limits.
+- All 19 local browser scenarios passed across the full run (18 passed) and a targeted matchmaking rerun (three consecutive passes). The full run exposed an early-click connection race; Find a match now stays disabled until its WebSocket is connected. Coverage includes clock alarms, exactly-once ratings, R2 privacy, recovery/session revocation, all Stockfish bots, and real Anvil escrow settlement.
+- Native drag handling is retained. The drag test now centers its source square before pressing, so the sticky navigation cannot intercept it on a short viewport.
+- Updated desktop game, mobile chat, Board Studio and learning screenshots were visually inspected. Mobile clock summaries now round minutes and seconds consistently.
+- Staging packaging dry-run passes with the existing staging D1, R2 and Durable Object bindings. Development secrets are excluded.
+- Remote migration `0002_experience.sql` applied successfully. Staging deployed on 27 November as version `78576136-7ed2-4ac8-98c0-a9893246a992` at https://chainmate-staging.chainmate.workers.dev.
+- Hosted Chromium verification: **14 passed (2.6m)** against the deployed HTTPS site. Includes all six experience scenarios, matchmaking, D1/R2 profile privacy and reload, mobile/reduced-motion navigation, all three Stockfish bots, and two-player synchronization/reconnect/resignation/replay. A read-only backend review found no material authorization or privacy regression in chat, reports, account cleanup or retention.
+
 # Verification — 26 November 2026
 
 ## Cloudflare implementation
@@ -33,3 +44,4 @@ Screenshots are in `.local/review/` (ignored local artifacts). Desktop and mobil
 Browser coverage is Chromium, not a cross-browser certification. Wallet automation uses local test adapters, not a real extension; there is no mainnet or public testnet deployment. Solidity tests are not an independent audit. Screenshot review is not a formal accessibility audit. Optional tournaments, badge minting and advanced analysis remain explicitly unavailable. See GAME_ENGINE.md and THREAT_MODEL.md for rule and production-operation limitations.
 
 The Vite build reports a dependency's `node:worker_threads` module externalized for the browser; build succeeds and exercised wallet flows pass. The app uses the EVM paths, not that dependency's worker feature.
+

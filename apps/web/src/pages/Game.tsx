@@ -430,11 +430,11 @@ export default function Game({ replay = false }: { replay?: boolean }) {
           {tab === 'Chat' && (
             <div className="mobile-clock-summary">
               <span>
-                White {Math.floor(times[0] / 60000)}:
+                White {Math.floor(Math.ceil(times[0] / 1000) / 60)}:
                 {String(Math.ceil(times[0] / 1000) % 60).padStart(2, '0')}
               </span>
               <span>
-                Black {Math.floor(times[1] / 60000)}:
+                Black {Math.floor(Math.ceil(times[1] / 1000) / 60)}:
                 {String(Math.ceil(times[1] / 1000) % 60).padStart(2, '0')}
               </span>
               <button onClick={() => setTab('Moves')}>Close chat</button>
