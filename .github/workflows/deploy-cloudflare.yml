@@ -35,7 +35,18 @@ jobs:
         env:
           CLOUDFLARE_LOAD_DEV_VARS_FROM_DOT_ENV: 'true'
       - run: node scripts/wait-http.mjs
-      - run: pnpm test:cloudflare
+      - name: Run browser regression tests
+        run: pnpm test:cloudflare
+      - name: Save browser report and failure traces
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: deployment-browser-report
+          path: |
+            playwright-report/
+            test-results/
+          retention-days: 7
+          if-no-files-found: ignore
       - name: Require provisioned configuration
         env:
           DEPLOY_CONFIG: ${{ vars.CLOUDFLARE_PRODUCTION_CONFIG }}

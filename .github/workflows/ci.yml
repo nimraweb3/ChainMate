@@ -1,8 +1,11 @@
 name: Verify ChainMate
 on: [push, pull_request]
+permissions:
+  contents: read
 jobs:
   check:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -27,4 +30,15 @@ jobs:
       - run: pnpm build:worker
       - run: pnpm dev:cloudflare > /tmp/chainmate-worker.log 2>&1 &
       - run: node scripts/wait-http.mjs
-      - run: pnpm test:cloudflare
+      - name: Run browser regression tests
+        run: pnpm test:cloudflare
+      - name: Save browser report and failure traces
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: browser-report
+          path: |
+            playwright-report/
+            test-results/
+          retention-days: 7
+          if-no-files-found: ignore
